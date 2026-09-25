@@ -1,0 +1,188 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 720" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+
+  <defs>
+    <marker id="arr" markerWidth="9" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 9 3.5, 0 7" fill="#64748b"/>
+    </marker>
+    <marker id="arr-d" markerWidth="9" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 9 3.5, 0 7" fill="#94a3b8"/>
+    </marker>
+    <filter id="sh" x="-4%" y="-5%" width="108%" height="118%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#00000014"/>
+    </filter>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="940" height="720" fill="#f8fafc"/>
+
+  <!-- Title -->
+  <text x="470" y="22" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a" letter-spacing="-0.3">MemberVault - System Architecture</text>
+
+  <!-- ================================================================
+       BROWSER
+       ================================================================ -->
+  <rect x="335" y="32" width="270" height="52" rx="10" fill="#312e81" filter="url(#sh)"/>
+  <text x="470" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Browser / Client</text>
+  <text x="470" y="73" text-anchor="middle" font-size="11" fill="#c7d2fe">HTTPS · HTTP/3 · TLS 1.3</text>
+
+  <!-- Arrow: Browser -> Caddy -->
+  <line x1="470" y1="84" x2="470" y2="116" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- ================================================================
+       CADDY
+       ================================================================ -->
+  <rect x="50" y="118" width="840" height="58" rx="8" fill="#075985" filter="url(#sh)"/>
+  <text x="470" y="141" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Caddy 2 - Reverse Proxy</text>
+  <text x="470" y="160" text-anchor="middle" font-size="11" fill="#bae6fd">Automatic HTTPS (Let's Encrypt) · HTTP/3 · Static File Serving · API Proxying · Port 80/443</text>
+
+  <!-- ================================================================
+       APPLICATION LAYER
+       Section label sits clearly above the arrows and boxes
+       ================================================================ -->
+  <text x="50" y="190" font-size="9.5" font-weight="600" fill="#94a3b8" letter-spacing="1">APPLICATION LAYER</text>
+
+  <!-- Arrows: Caddy -> Frontend and Backend (start from Caddy bottom y=176) -->
+  <line x1="237" y1="176" x2="237" y2="220" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="702" y1="176" x2="702" y2="220" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Arrow labels sit below section label, inside the gap -->
+  <text x="148" y="214" text-anchor="middle" font-size="10" fill="#94a3b8">static assets</text>
+  <text x="756" y="208" font-size="10" fill="#94a3b8">/api/v1</text>
+
+  <!-- Frontend SPA -->
+  <rect x="50" y="222" width="375" height="118" rx="8" fill="#5b21b6" filter="url(#sh)"/>
+  <text x="237" y="247" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">React 19 SPA</text>
+  <text x="237" y="267" text-anchor="middle" font-size="11" fill="#ddd6fe">Vite 8 · shadcn/ui · Tailwind CSS 4</text>
+  <text x="237" y="285" text-anchor="middle" font-size="11" fill="#ddd6fe">Zustand · TanStack Query · Recharts</text>
+  <text x="237" y="303" text-anchor="middle" font-size="11" fill="#ddd6fe">react-i18next · driver.js · Framer Motion</text>
+  <text x="237" y="323" text-anchor="middle" font-size="10" fill="#c4b5fd">Vitest · Testing Library · MSW</text>
+
+  <!-- Backend API -->
+  <rect x="515" y="222" width="375" height="118" rx="8" fill="#92400e" filter="url(#sh)"/>
+  <text x="702" y="247" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Hono REST API</text>
+  <text x="702" y="267" text-anchor="middle" font-size="11" fill="#fde68a">Drizzle ORM · Zod · jose JWT · Argon2</text>
+  <text x="702" y="285" text-anchor="middle" font-size="11" fill="#fde68a">AES-256-GCM PII · Blind Index Search</text>
+  <text x="702" y="303" text-anchor="middle" font-size="11" fill="#fde68a">pino · prom-client · ioredis · Altcha PoW</text>
+  <text x="702" y="323" text-anchor="middle" font-size="10" fill="#fcd34d">5-Role RBAC · Multi-tenant · Audit Log</text>
+
+  <!-- ================================================================
+       DATA LAYER
+       Section label in the gap between app boxes (bottom y=340) and data boxes (top y=374)
+       ================================================================ -->
+  <text x="50" y="356" font-size="9.5" font-weight="600" fill="#94a3b8" letter-spacing="1">DATA LAYER</text>
+
+  <!-- Arrows: Backend -> data stores (Backend bottom y=340) -->
+  <path d="M575,340 C575,360 165,360 165,374" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#arr)"/>
+  <path d="M645,340 C645,358 390,358 390,374" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#arr)"/>
+  <line x1="812" y1="340" x2="812" y2="372" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arr-d)"/>
+  <text x="832" y="358" font-size="10" fill="#94a3b8">email</text>
+
+  <!-- PostgreSQL -->
+  <rect x="50" y="374" width="230" height="80" rx="8" fill="#1e3a8a" filter="url(#sh)"/>
+  <text x="165" y="399" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">PostgreSQL 16</text>
+  <text x="165" y="418" text-anchor="middle" font-size="11" fill="#bfdbfe">Drizzle Migrations</text>
+  <text x="165" y="436" text-anchor="middle" font-size="11" fill="#bfdbfe">Encrypted PII · Audit Triggers</text>
+
+  <!-- Redis -->
+  <rect x="296" y="374" width="185" height="80" rx="8" fill="#991b1b" filter="url(#sh)"/>
+  <text x="388" y="399" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Redis 7</text>
+  <text x="388" y="418" text-anchor="middle" font-size="11" fill="#fecaca">Rate Limiting</text>
+  <text x="388" y="436" text-anchor="middle" font-size="11" fill="#fecaca">Session Cache · LRU Eviction</text>
+
+  <!-- Resend external -->
+  <rect x="722" y="374" width="168" height="80" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <text x="806" y="393" text-anchor="middle" font-size="9" font-weight="600" fill="#94a3b8" letter-spacing="0.5">EXTERNAL</text>
+  <text x="806" y="412" text-anchor="middle" font-size="13" font-weight="700" fill="#374151">Resend</text>
+  <text x="806" y="431" text-anchor="middle" font-size="11" fill="#64748b">Transactional Email</text>
+
+  <!-- ================================================================
+       OBSERVABILITY STACK
+       Section label sits in gap between data layer (bottom y=454) and obs boxes (top y=476)
+       ================================================================ -->
+  <text x="50" y="468" font-size="9.5" font-weight="600" fill="#94a3b8" letter-spacing="1">OBSERVABILITY STACK</text>
+
+  <!-- Obs boxes: 4 equal boxes, 20px gaps, starting x=50 -->
+  <!-- Prometheus: x=50, w=190 -->
+  <rect x="50" y="476" width="190" height="70" rx="8" fill="#7c2d12" filter="url(#sh)"/>
+  <text x="145" y="500" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Prometheus</text>
+  <text x="145" y="519" text-anchor="middle" font-size="11" fill="#fed7aa">Metrics Scraping</text>
+  <text x="145" y="537" text-anchor="middle" font-size="11" fill="#fed7aa">GET /metrics · Port 9090</text>
+
+  <!-- Grafana: x=260, w=190 -->
+  <rect x="260" y="476" width="190" height="70" rx="8" fill="#4a1d96" filter="url(#sh)"/>
+  <text x="355" y="500" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Grafana</text>
+  <text x="355" y="519" text-anchor="middle" font-size="11" fill="#e9d5ff">Dashboards · Port 3001</text>
+  <text x="355" y="537" text-anchor="middle" font-size="11" fill="#e9d5ff">App · System · Business</text>
+
+  <!-- Loki: x=470, w=190 -->
+  <rect x="470" y="476" width="190" height="70" rx="8" fill="#065f46" filter="url(#sh)"/>
+  <text x="565" y="500" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Loki</text>
+  <text x="565" y="519" text-anchor="middle" font-size="11" fill="#a7f3d0">Log Aggregation</text>
+  <text x="565" y="537" text-anchor="middle" font-size="11" fill="#a7f3d0">Structured Log Store</text>
+
+  <!-- Promtail: x=680, w=190 -->
+  <rect x="680" y="476" width="190" height="70" rx="8" fill="#14532d" filter="url(#sh)"/>
+  <text x="775" y="500" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Promtail</text>
+  <text x="775" y="519" text-anchor="middle" font-size="11" fill="#bbf7d0">Log Shipping</text>
+  <text x="775" y="537" text-anchor="middle" font-size="11" fill="#bbf7d0">Container Log Tailing</text>
+
+  <!-- Obs internal arrows at midpoint y=511 -->
+  <!-- Grafana -> Prometheus (query) -->
+  <line x1="260" y1="511" x2="240" y2="511" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,2" marker-end="url(#arr-d)"/>
+  <!-- Grafana -> Loki (query) -->
+  <line x1="450" y1="511" x2="470" y2="511" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,2" marker-end="url(#arr-d)"/>
+  <!-- Promtail -> Loki (push) -->
+  <line x1="680" y1="511" x2="660" y2="511" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,2" marker-end="url(#arr-d)"/>
+  <!-- "push" label above the Promtail->Loki arrow, in the gap between boxes -->
+  <text x="670" y="502" text-anchor="middle" font-size="9" fill="#94a3b8">push</text>
+
+  <!-- ================================================================
+       OBSERVABILITY -> BACKEND
+       Route below obs boxes (bottom y=546), then up right margin to Backend midpoint
+       ================================================================ -->
+  <!-- Prometheus bottom to routing line -->
+  <line x1="145" y1="546" x2="145" y2="568" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2"/>
+  <!-- Promtail bottom to routing line -->
+  <line x1="775" y1="546" x2="775" y2="568" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2"/>
+  <!-- Horizontal routing line y=568 -->
+  <line x1="145" y1="568" x2="912" y2="568" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2"/>
+  <!-- Right-margin vertical backbone up to Backend center y=281 -->
+  <line x1="912" y1="568" x2="912" y2="281" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2"/>
+  <!-- Backbone into Backend right edge (x=890) -->
+  <line x1="912" y1="281" x2="890" y2="281" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,2" marker-end="url(#arr-d)"/>
+  <!-- Labels just above the routing line -->
+  <text x="168" y="562" font-size="9" fill="#94a3b8">scrape /metrics</text>
+  <text x="798" y="562" font-size="9" fill="#94a3b8">collect logs</text>
+
+  <!-- ================================================================
+       OPERATIONS
+       ================================================================ -->
+  <text x="50" y="598" font-size="9.5" font-weight="600" fill="#94a3b8" letter-spacing="1">OPERATIONS</text>
+
+  <!-- Backup -> PostgreSQL: route up left margin -->
+  <!-- Start from Backup left side, go to x=24, go up to PostgreSQL bottom y=454, turn right -->
+  <line x1="50" y1="636" x2="24" y2="636" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2"/>
+  <line x1="24" y1="636" x2="24" y2="454" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2"/>
+  <line x1="24" y1="454" x2="50" y2="454" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,2" marker-end="url(#arr-d)"/>
+  <!-- Rotated "pg_dump" label along the left-margin vertical -->
+  <text x="17" y="548" text-anchor="middle" font-size="9" fill="#94a3b8" transform="rotate(-90, 17, 548)">pg_dump</text>
+
+  <!-- Backup Service -->
+  <rect x="50" y="606" width="310" height="64" rx="8" fill="#374151" filter="url(#sh)"/>
+  <text x="205" y="631" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Backup Service</text>
+  <text x="205" y="650" text-anchor="middle" font-size="11" fill="#d1d5db">pg_dump · Cron 2 AM Daily</text>
+  <text x="205" y="668" text-anchor="middle" font-size="11" fill="#d1d5db">7-day daily · 4-week weekly retention</text>
+
+  <!-- ================================================================
+       LEGEND
+       ================================================================ -->
+  <rect x="640" y="606" width="250" height="92" rx="6" fill="#fff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="765" y="624" text-anchor="middle" font-size="10" font-weight="600" fill="#64748b" letter-spacing="0.8">LEGEND</text>
+  <line x1="656" y1="641" x2="686" y2="641" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="694" y="645" font-size="10" fill="#374151">Request / Data Flow</text>
+  <line x1="656" y1="661" x2="686" y2="661" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arr-d)"/>
+  <text x="694" y="665" font-size="10" fill="#374151">Monitoring / Ops</text>
+  <rect x="656" y="673" width="22" height="14" rx="3" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,2"/>
+  <text x="686" y="685" font-size="10" fill="#374151">External Service</text>
+
+</svg>
