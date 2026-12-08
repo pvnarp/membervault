@@ -18,11 +18,13 @@
 [![shadcn/ui](https://img.shields.io/badge/shadcn%2Fui-Components-000000?logo=shadcnui&logoColor=white)](https://ui.shadcn.com/)
 [![Playwright](https://img.shields.io/badge/Playwright-E2E-2EAD33?logo=playwright&logoColor=white)](https://playwright.dev/)
 [![Vitest](https://img.shields.io/badge/Vitest-unit_tests-6E9F18?logo=vitest&logoColor=white)](https://vitest.dev/)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/pvnarp/membervault/pulls)
 
 </div>
 
 ---
+
+> [!WARNING]
+> **Status: no longer maintained.** Development stopped in May 2026. The code stays here under the MIT license for reference. Issues and pull requests are not monitored.
 
 ## What is MemberVault?
 
@@ -366,9 +368,7 @@ SUPER_ADMIN  >  MEMBERSHIP_MANAGER  >  VIEWER  >  MEMBER  >  EVENT_VOLUNTEER
 
 ## Contributing
 
-Issues and pull requests are welcome. Open an issue first to discuss significant changes before submitting a PR.
-
-Use [Conventional Commits](https://www.conventionalcommits.org/) for commit messages: `feat:`, `fix:`, `chore:`, `docs:`, `test:`. Pre-commit hooks run lint-staged (ESLint + Prettier on staged files) automatically; pre-push hooks run the full test suite (backend + frontend) and build shared types.
+This repository is no longer maintained, so issues and pull requests are not monitored. Forks are welcome under the MIT license.
 
 ---
 
